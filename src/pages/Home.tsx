@@ -3,7 +3,9 @@ import { getToken, UserButton } from "@clerk/react";
 
 export default function Home() {
   const handleRequest = async (endpoint: string) => {
-    console.log(`sending ping to ${import.meta.env.VITE_API_URL + endpoint}`);
+    console.log(
+      `sending request to ${import.meta.env.VITE_API_URL + endpoint}`,
+    );
     try {
       const response = await fetch(import.meta.env.VITE_API_URL + endpoint, {
         headers: {
@@ -18,7 +20,7 @@ export default function Home() {
       }
       console.log(data);
     } catch (error) {
-      console.log("Failed to send ping request");
+      console.log("Failed to send request");
       console.error(error);
     }
   };
