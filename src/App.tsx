@@ -6,7 +6,10 @@ function App() {
   return (
     <Routes>
       <Route path="/" element={<Home />} />
-      <Route path="/auth" element={<Auth />} />
+      <Route path="auth">
+        <Route path="sign-up" element={<Auth mode="sign-up" />} />
+        <Route path="sign-in" element={<Auth mode="sign-in" />} />
+      </Route>
     </Routes>
   );
 }

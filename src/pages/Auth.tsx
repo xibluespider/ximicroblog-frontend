@@ -1,7 +1,13 @@
-export default function Auth() {
+import { SignIn, SignUp } from "@clerk/react";
+
+export default function Auth({ mode }: { mode: string }) {
   return (
-    <div className="text-4xl text-center">
-      <h1>this is auth page</h1>
+    <div className="h-screen w-screen justify-center items-center flex">
+      {mode === "sign-in" ? (
+        <SignIn signUpUrl="/auth/sign-up" />
+      ) : (
+        <SignUp signInUrl="/auth/sign-in" />
+      )}
     </div>
   );
 }
