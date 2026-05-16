@@ -4,6 +4,7 @@ import App from "./App.tsx";
 import { ThemeProvider } from "@/components/theme-provider.tsx";
 import { ClerkProvider } from "@clerk/react";
 import { BrowserRouter } from "react-router";
+import { Toaster } from "@/shadcn/components/ui/sonner";
 
 const PUBLISHABLE_KEY = import.meta.env.VITE_CLERK_PUBLISHABLE_KEY;
 
@@ -17,6 +18,7 @@ createRoot(document.getElementById("root")!).render(
       <BrowserRouter>
         <ThemeProvider>
           <App />
+          <Toaster />
         </ThemeProvider>
       </BrowserRouter>
     </ClerkProvider>
