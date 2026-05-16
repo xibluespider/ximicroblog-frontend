@@ -3,9 +3,6 @@ import { getToken, UserButton } from "@clerk/react";
 
 export default function Home() {
   const handleRequest = async (endpoint: string) => {
-    console.log(
-      `sending request to ${import.meta.env.VITE_API_URL + endpoint}`,
-    );
     try {
       const response = await fetch(import.meta.env.VITE_API_URL + endpoint, {
         headers: {
@@ -25,10 +22,19 @@ export default function Home() {
     }
   };
   return (
-    <div className="text-4xl text-center">
-      <h1>welcome to home page</h1>
-      <div className="flex flex-col w-fit my-10 m-auto space-y-2 justify-center items-center">
-        <UserButton />
+    <div className="text-4xl text-center h-screen w-screen flex flex-col justify-center items-center">
+      <UserButton
+        appearance={{
+          elements: {
+            userButtonAvatarBox: {
+              width: "55px",
+              height: "55px",
+            },
+          },
+        }}
+      />
+      <p className="mt-3">hello, {user?.firstName}</p>
+      <div className="flex flex-col w-fit my-10 m-auto space-y-2 ">
         <Button size="lg" onClick={() => handleRequest("/ping")}>
           send ping request (response at console log)
         </Button>
