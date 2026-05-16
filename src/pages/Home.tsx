@@ -1,7 +1,10 @@
 import { Button } from "@/shadcn/components/ui/button";
-import { getToken, UserButton } from "@clerk/react";
+import { getToken, UserButton, useUser } from "@clerk/react";
+import { Link } from "react-router";
 
 export default function Home() {
+  const { isLoaded, isSignedIn, user } = useUser();
+
   const handleRequest = async (endpoint: string) => {
     try {
       const response = await fetch(import.meta.env.VITE_API_URL + endpoint, {
@@ -21,6 +24,23 @@ export default function Home() {
       console.error(error);
     }
   };
+
+  if (!isLoaded || !isSignedIn) {
+    return (
+      <div className="h-screen w-screen flex justify-center items-center text-2xl">
+        {!isLoaded && <div>loading...</div>}
+        {isLoaded && !isSignedIn && (
+          <div className="flex flex-col space-y-2">
+            <div>you are signed out</div>
+            <Button className="w-full" asChild>
+              <Link to="/auth/sign-in">sign in</Link>
+            </Button>
+          </div>
+        )}
+      </div>
+    );
+  }
+
   return (
     <div className="text-4xl text-center h-screen w-screen flex flex-col justify-center items-center">
       <UserButton
