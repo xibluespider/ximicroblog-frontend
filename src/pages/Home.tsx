@@ -2,6 +2,7 @@ import { Button } from "@/shadcn/components/ui/button";
 import { getToken, UserButton, useUser } from "@clerk/react";
 import { Link } from "react-router";
 import handleRequest from "@/handleRequest";
+import { toast } from "sonner";
 
 export default function Home() {
   const { isLoaded, isSignedIn, user } = useUser();
@@ -9,7 +10,13 @@ export default function Home() {
   const handleRequestClick = async (endpoint: string) => {
     const token = await getToken();
     if (!token) return;
-    await handleRequest(endpoint, token);
+    toast("sending request");
+    const response = await handleRequest(endpoint, token);
+    if (response.success) {
+      toast(() => <pre>{JSON.stringify(response.data, null, 2)}</pre>);
+    } else {
+      toast(response.error);
+    }
   };
 
   if (!isLoaded || !isSignedIn) {

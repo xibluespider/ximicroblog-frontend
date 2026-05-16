@@ -6,14 +6,27 @@ export default async function handleRequest(endpoint: string, token: string) {
         Authorization: `Bearer ${token}`,
       },
     });
+
     const data = await response.json();
     if (!response.ok) {
-      console.error(data?.message || "Something went wrong");
-      return;
+      return {
+        data: null,
+        error: data?.error || "Something went wrong",
+        success: false,
+      };
     }
-    console.log(data);
+
+    return {
+      data,
+      error: null,
+      success: true,
+    };
   } catch (error) {
-    console.log("Failed to send request");
     console.error(error);
+    return {
+      data: null,
+      error: "Failed to send request",
+      success: false,
+    };
   }
 }
