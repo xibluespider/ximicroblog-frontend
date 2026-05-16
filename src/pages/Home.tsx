@@ -41,12 +41,20 @@ export default function Home() {
         }}
       />
       <p className="mt-3">hello, {user?.firstName}</p>
-      <div className="flex flex-col w-fit my-10 m-auto space-y-2 ">
-        <Button size="lg" onClick={() => handleRequestClick("/ping")}>
-          send ping request (response at console log)
+      <div className="flex flex-col m-10 space-y-2">
+        <Button
+          size="lg"
+          className="text-lg p-3"
+          onClick={() => handleRequestClick("/ping")}
+        >
+          send ping request
         </Button>
-        <Button size="lg" onClick={() => handleRequestClick("/ping/whoami")}>
-          send whoami request (response at console log)
+        <Button
+          size="lg"
+          className="text-lg p-3"
+          onClick={() => handleRequestClick("/ping/whoami")}
+        >
+          send whoami request
         </Button>
       </div>
     </div>
